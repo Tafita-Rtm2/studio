@@ -7,15 +7,20 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { useAuth } from '@/context/auth-context';
 import { Logo } from '@/components/app/logo';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 export default function RegisterPage() {
+  const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [filiere, setFiliere] = useState('');
   const { register } = useAuth();
   
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    register(email, password);
+    if (name && email && password && filiere) {
+      register(name, email, password, filiere);
+    }
   };
 
   return (
@@ -30,6 +35,17 @@ export default function RegisterPage() {
         </CardHeader>
         <CardContent>
           <form onSubmit={handleSubmit} className="space-y-4">
+             <div className="space-y-2">
+              <Label htmlFor="name">Nom complet</Label>
+              <Input
+                id="name"
+                type="text"
+                placeholder="John Doe"
+                required
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+              />
+            </div>
             <div className="space-y-2">
               <Label htmlFor="email">Email</Label>
               <Input
@@ -50,6 +66,19 @@ export default function RegisterPage() {
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
               />
+            </div>
+             <div className="space-y-2">
+              <Label htmlFor="filiere">Filière</Label>
+              <Select onValueChange={setFiliere} required>
+                <SelectTrigger id="filiere">
+                  <SelectValue placeholder="Sélectionnez votre filière" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Informatique">Informatique</SelectItem>
+                  <SelectItem value="Gestion">Gestion</SelectItem>
+                  <SelectItem value="Marketing">Marketing</SelectItem>
+                </SelectContent>
+              </Select>
             </div>
             <Button type="submit" className="w-full">
               Create Account

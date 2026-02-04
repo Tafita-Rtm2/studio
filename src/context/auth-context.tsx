@@ -9,7 +9,7 @@ interface AuthContextType {
   user: User | null;
   login: (email: string, pass: string) => void;
   logout: () => void;
-  register: (email: string, pass: string) => void;
+  register: (name: string, email: string, pass: string, filiere: string) => void;
   updateUser: (data: Partial<User>) => void;
   loading: boolean;
 }
@@ -38,17 +38,23 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = (email: string, pass: string) => {
     // Simulate a login, any non-empty credentials will work
     if (email && pass) {
-      const loggedInUser = { ...mockUser, email };
-      localStorage.setItem('user-session', JSON.stringify(loggedInUser));
-      setUser(loggedInUser);
-      router.push('/dashboard');
+      // For demo, we log in the user if they exist in localStorage, otherwise we don't.
+      // Registration is the way to create a user.
+      const storedUser = localStorage.getItem('user-session');
+      if (storedUser) {
+        const parsedUser = JSON.parse(storedUser);
+        if (parsedUser.email === email) {
+            setUser(parsedUser);
+            router.push('/dashboard');
+        }
+      }
     }
   };
   
-  const register = (email: string, pass: string) => {
+  const register = (name: string, email: string, pass: string, filiere: string) => {
     // Simulate a registration
-     if (email && pass) {
-      const newUser = { ...mockUser, email };
+     if (name && email && pass && filiere) {
+      const newUser = { ...mockUser, name, email, filiere };
       localStorage.setItem('user-session', JSON.stringify(newUser));
       setUser(newUser);
       router.push('/dashboard');
@@ -56,7 +62,8 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const logout = () => {
-    localStorage.removeItem('user-session');
+    // We don't remove the user session on logout for this demo to allow login again
+    // localStorage.removeItem('user-session'); 
     setUser(null);
     router.push('/login');
   };
