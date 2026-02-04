@@ -1,10 +1,10 @@
 {
   "placeholderImages": [
     {
-      "id": "user-avatar",
-      "description": "User profile avatar",
-      "imageUrl": "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwzfHxwZXJzb24lMjBwb3J0cmFpdHxlbnwwfHx8fDE3NzAxMzM3NzB8MA&ixlib=rb-4.1.0&q=80&w=1080",
-      "imageHint": "person portrait"
+      "id": "user-kate",
+      "description": "User profile avatar for Kate Malone",
+      "imageUrl": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwyfHxmZW1hbGUlMjBwb3J0cmFpdHxlbnwwfHx8fDE3MjEwNzcwODR8MA&ixlib=rb-4.0.3&q=80&w=1080",
+      "imageHint": "female portrait"
     },
     {
       "id": "qr-code",

@@ -14,21 +14,26 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Search, Bell } from 'lucide-react';
-import { mockUser } from '@/lib/data';
-
-const getPageTitle = (path: string) => {
-  if (path === '/dashboard' || path === '/') return `Bonjour, ${mockUser.name.split(' ')[0]}!`;
-  if (path.startsWith('/timetable')) return 'Emploi du temps';
-  if (path.startsWith('/subjects')) return 'Mes matières';
-  if (path.startsWith('/library')) return 'Bibliothèque GSI';
-  if (path.startsWith('/services')) return 'Services administratifs';
-  if (path.startsWith('/profile')) return 'Mon Profil';
-  return 'GSI Insight';
-};
+import { useAuth } from '@/context/auth-context';
 
 export default function AppHeader() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
+  
+  const getPageTitle = (path: string) => {
+    if (!user) return 'GSI Insight';
+    if (path.startsWith('/dashboard')) return `Bonjour, ${user.name.split(' ')[0]}!`;
+    if (path.startsWith('/timetable')) return 'Emploi du temps';
+    if (path.startsWith('/subjects')) return 'Mes matières';
+    if (path.startsWith('/library')) return 'Bibliothèque GSI';
+    if (path.startsWith('/services')) return 'Services administratifs';
+    if (path.startsWith('/profile')) return 'Mon Profil';
+    return 'GSI Insight';
+  };
+  
   const pageTitle = getPageTitle(pathname);
+
+  if (!user) return null;
 
   return (
     <header className="flex h-16 items-center justify-between border-b bg-card px-4 lg:px-6">
@@ -49,8 +54,8 @@ export default function AppHeader() {
           <DropdownMenuTrigger asChild>
             <Button variant="ghost" size="icon" className="rounded-full">
               <Avatar className="h-8 w-8">
-                <AvatarImage src={mockUser.avatarUrl} alt={mockUser.name} />
-                <AvatarFallback>{mockUser.name.charAt(0)}</AvatarFallback>
+                <AvatarImage src={user.avatarUrl} alt={user.name} />
+                <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
@@ -62,9 +67,7 @@ export default function AppHeader() {
             </Link>
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <Link href="/dashboard" passHref>
-              <DropdownMenuItem>Logout</DropdownMenuItem>
-            </Link>
+            <DropdownMenuItem onClick={logout}>Logout</DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
       </div>

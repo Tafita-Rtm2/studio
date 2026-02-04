@@ -1,20 +1,20 @@
-import type { User, Course, Deadline, SubjectProgress, Alert, Subject, LibraryDoc, ServiceRequest } from './types';
+import type { User, Course, Task, SubjectProgress, Alert, Subject, LibraryDoc, ServiceRequest, UpcomingActivity } from './types';
 import { PlaceHolderImages } from './placeholder-images';
-import { FileWarning, Banknote, CalendarCheck } from 'lucide-react';
+import { FileWarning, Banknote, CalendarCheck, Award, Pencil } from 'lucide-react';
 
-const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar')?.imageUrl || '';
+const userAvatar = PlaceHolderImages.find(img => img.id === 'user-kate')?.imageUrl || '';
 const qrCode = PlaceHolderImages.find(img => img.id === 'qr-code')?.imageUrl || '';
 
 export const mockUser: User = {
   id: '1',
-  name: 'Alexandre Dupont',
+  name: 'Kate Malone',
   studentId: 'GSI-01234',
-  major: 'Informatique',
-  level: 'S1',
+  class: 'Class 9A',
   campus: 'GSI Analakely',
-  email: 'alex.dupont@gsi.com',
+  email: 'kate.malone@gsi.com',
   avatarUrl: userAvatar,
   qrCodeUrl: qrCode,
+  about: "I am interested in math and biology. I like to solve complex problems and participate in school Olympiads."
 };
 
 export const mockNextCourse = {
@@ -24,10 +24,10 @@ export const mockNextCourse = {
   instructor: 'M. Rakoto',
 };
 
-export const mockDeadlines: Deadline[] = [
-  { id: '1', type: 'assignment', title: 'Devoir #1 - Intro au Python', dueDate: '2024-07-25' },
-  { id: '2', type: 'payment', title: 'Frais de scolarité - Juillet', dueDate: '2024-07-30', status: 'En attente' },
-  { id: '3', type: 'assignment', title: 'Projet de groupe - UML', dueDate: '2024-08-05' },
+export const mockTasks: Task[] = [
+  { id: '1', title: 'Read poem & answer questions', category: 'English Literature', status: 'In Progress', dueDate: 'May 28, 2025', comments: 12, progress: 60 },
+  { id: '2', title: 'Create a comic strip with a story', category: 'Social Studies', status: 'To Do', dueDate: 'May 30, 2025', comments: 2 },
+  { id: '3', title: 'Prepare for the math test', category: 'Mathematics', status: 'To Do', dueDate: 'June 02, 2025' },
 ];
 
 export const mockProgress: SubjectProgress[] = [
@@ -97,4 +97,9 @@ export const mockServiceRequests: ServiceRequest[] = [
     { id: 'req1', type: 'Attestation', date: '2024-06-20', status: 'Validé' },
     { id: 'req2', type: 'Relevé de notes', date: '2024-07-01', status: 'En cours' },
     { id: 'req3', type: 'Certificat de scolarité', date: '2024-05-10', status: 'Refusé' },
+];
+
+export const mockUpcomingActivities: UpcomingActivity[] = [
+    { id: 'act1', title: 'Math Olympiad', date: 'May 30, 2025', description: 'Conducted for classes 8-9', icon: Award },
+    { id: 'act2', title: 'Art Exhibition', date: 'Jun 20, 2025', description: 'Exhibition of creative works', icon: Pencil },
 ];

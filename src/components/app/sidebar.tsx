@@ -4,7 +4,6 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import {
-  Sidebar,
   SidebarContent,
   SidebarHeader,
   SidebarMenu,
@@ -23,7 +22,7 @@ import {
   User as UserIcon,
 } from 'lucide-react';
 import { Logo } from './logo';
-import { mockUser } from '@/lib/data';
+import { useAuth } from '@/context/auth-context';
 
 const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
@@ -36,6 +35,9 @@ const navItems = [
 
 export default function AppSidebar() {
   const pathname = usePathname();
+  const { user, logout } = useAuth();
+
+  if (!user) return null;
 
   return (
     <>
@@ -51,7 +53,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.href}>
               <Link href={item.href} legacyBehavior passHref>
                 <SidebarMenuButton
-                  isActive={pathname.startsWith(item.href) && (item.href !== '/' || pathname === '/')}
+                  isActive={pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard')}
                   tooltip={{ children: item.label }}
                 >
                   <item.icon />
@@ -65,18 +67,16 @@ export default function AppSidebar() {
       <SidebarFooter>
         <div className="flex items-center gap-3">
           <Avatar className="h-10 w-10">
-            <AvatarImage src={mockUser.avatarUrl} alt={mockUser.name} />
-            <AvatarFallback>{mockUser.name.charAt(0)}</AvatarFallback>
+            <AvatarImage src={user.avatarUrl} alt={user.name} />
+            <AvatarFallback>{user.name.charAt(0)}</AvatarFallback>
           </Avatar>
           <div className="overflow-hidden">
-            <p className="truncate font-medium">{mockUser.name}</p>
-            <p className="truncate text-xs text-muted-foreground">{mockUser.email}</p>
+            <p className="truncate font-medium">{user.name}</p>
+            <p className="truncate text-xs text-muted-foreground">{user.email}</p>
           </div>
-          <Link href="/dashboard" className="ml-auto">
-            <Button variant="ghost" size="icon" aria-label="Log out">
-              <LogOut />
-            </Button>
-          </Link>
+          <Button variant="ghost" size="icon" aria-label="Log out" onClick={logout} className="ml-auto">
+            <LogOut />
+          </Button>
         </div>
       </SidebarFooter>
     </>

@@ -1,13 +1,15 @@
+import { LucideIcon } from "lucide-react";
+
 export type User = {
   id: string;
   name: string;
   studentId: string;
-  major: string;
-  level: string;
+  class: string;
   campus: string;
   email: string;
   avatarUrl: string;
   qrCodeUrl: string;
+  about: string;
 };
 
 export type Course = {
@@ -20,12 +22,14 @@ export type Course = {
   color: string;
 };
 
-export type Deadline = {
+export type Task = {
   id: string;
-  type: 'assignment' | 'payment';
   title: string;
+  category: string;
   dueDate: string;
-  status?: 'Paid' | 'Pending';
+  status: 'In Progress' | 'To Do' | 'Done';
+  progress?: number;
+  comments?: number;
 };
 
 export type SubjectProgress = {
@@ -96,3 +100,11 @@ export type ServiceRequest = {
     date: string;
     status: 'En cours' | 'Validé' | 'Refusé';
 }
+
+export type UpcomingActivity = {
+    id: string;
+    title: string;
+    date: string;
+    description: string;
+    icon: LucideIcon;
+};

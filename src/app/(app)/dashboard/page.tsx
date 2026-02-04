@@ -1,83 +1,71 @@
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+'use client';
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Progress } from '@/components/ui/progress';
-import { Separator } from '@/components/ui/separator';
-import { mockNextCourse, mockDeadlines, mockProgress, mockAlerts } from '@/lib/data';
-import { format } from 'date-fns';
-import { Clock, BookOpen, User, Building, AlertCircle, CalendarCheck, Banknote } from 'lucide-react';
+import { Tabs, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { mockTasks } from '@/lib/data';
+import { Calendar, MessageSquare } from 'lucide-react';
+import { useState } from 'react';
+import { Badge } from '@/components/ui/badge';
 
 export default function DashboardPage() {
+  const [filter, setFilter] = useState('All');
+  const filteredTasks = mockTasks.filter(task => {
+    if (filter === 'All') return true;
+    if (filter === 'To Do') return task.status === 'To Do';
+    if (filter === 'In Progress') return task.status === 'In Progress';
+    if (filter === 'Done') return task.status === 'Done';
+    return true;
+  });
+
   return (
-    <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
-      <Card className="lg:col-span-2">
-        <CardHeader>
-          <CardTitle>Votre journée en un coup d’œil</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div>
-            <h3 className="text-lg font-medium mb-2">Prochain cours</h3>
-            <div className="p-4 rounded-lg bg-accent/20">
-              <p className="font-bold text-primary">{mockNextCourse.name}</p>
-              <div className="flex items-center gap-4 text-sm text-muted-foreground mt-2">
-                <span className="flex items-center gap-1.5"><Clock size={14} /> {mockNextCourse.time}</span>
-                <span className="flex items-center gap-1.5"><Building size={14} /> {mockNextCourse.room}</span>
-                <span className="flex items-center gap-1.5"><User size={14} /> {mockNextCourse.instructor}</span>
-              </div>
-            </div>
-          </div>
-          
-          <Separator />
-          
-          <div>
-            <h3 className="text-lg font-medium mb-2">Échéances importantes</h3>
-            <ul className="space-y-3">
-              {mockDeadlines.map(deadline => (
-                <li key={deadline.id} className="flex items-center justify-between text-sm">
-                  <div className="flex items-center gap-2">
-                    {deadline.type === 'assignment' ? <BookOpen className="text-accent" size={16} /> : <Banknote className="text-green-500" size={16} />}
-                    <span>{deadline.title}</span>
-                    {deadline.status && <span className="text-xs font-semibold text-destructive">{deadline.status}</span>}
-                  </div>
-                  <span className="font-medium">{format(new Date(deadline.dueDate), 'dd/MM/yyyy')}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
-        </CardContent>
-      </Card>
+    <div className="space-y-6">
+       <CardHeader className="p-0">
+          <CardTitle className="text-3xl font-bold">My tasks</CardTitle>
+          <CardDescription>You have {mockTasks.length} tasks for this semester.</CardDescription>
+       </CardHeader>
+       
+       <Tabs defaultValue="All" onValueChange={setFilter} className="w-full">
+          <TabsList>
+            <TabsTrigger value="All">All task</TabsTrigger>
+            <TabsTrigger value="To Do">To do</TabsTrigger>
+            <TabsTrigger value="In Progress">In progress</TabsTrigger>
+            <TabsTrigger value="Done">Done</TabsTrigger>
+          </TabsList>
+       </Tabs>
+       
+       <div className="space-y-4">
+        {filteredTasks.map(task => (
+           <Card key={task.id}>
+             <CardContent className="p-4 space-y-3">
+               <div className="flex items-center gap-2">
+                 <Badge 
+                    className={
+                        task.status === 'In Progress' ? 'bg-orange-400' : 
+                        task.status === 'To Do' ? 'bg-blue-400' : 
+                        'bg-green-400'
+                    }
+                 >{task.status}</Badge>
+                 <p className="text-sm text-muted-foreground">{task.category}</p>
+               </div>
+               <h3 className="font-semibold">{task.title}</h3>
+                {task.progress != null && <Progress value={task.progress} className="h-2" />}
+               <div className="flex items-center justify-between text-sm text-muted-foreground">
+                 <div className="flex items-center gap-2">
+                   <Calendar size={14} />
+                   <span>{task.dueDate}</span>
+                 </div>
+                 {task.comments != null && (
+                    <div className="flex items-center gap-2">
+                        <MessageSquare size={14} />
+                        <span>{task.comments} comments</span>
+                    </div>
+                 )}
+               </div>
+             </CardContent>
+           </Card>
+        ))}
+       </div>
 
-      <Card>
-        <CardHeader>
-          <CardTitle>Alertes</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {mockAlerts.map(alert => (
-            <div key={alert.id} className="flex items-start gap-3">
-              <alert.icon className="h-5 w-5 text-destructive mt-1" />
-              <div>
-                <p className="font-medium">{alert.title}</p>
-                <p className="text-sm text-muted-foreground">{alert.description}</p>
-              </div>
-            </div>
-          ))}
-        </CardContent>
-      </Card>
-
-      <Card className="lg:col-span-3">
-        <CardHeader>
-          <CardTitle>Progression par matière</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          {mockProgress.map(subject => (
-            <div key={subject.id}>
-              <div className="flex justify-between items-center mb-1">
-                <p className="text-sm font-medium">{subject.name}</p>
-                <p className="text-sm font-medium">{subject.progress}%</p>
-              </div>
-              <Progress value={subject.progress} aria-label={`Progression de ${subject.name}`} />
-            </div>
-          ))}
-        </CardContent>
-      </Card>
     </div>
   );
 }

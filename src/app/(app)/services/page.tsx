@@ -1,3 +1,5 @@
+'use client';
+import { useState } from 'react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Button } from '@/components/ui/button';
@@ -7,6 +9,16 @@ import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
 import { mockServiceRequests } from '@/lib/data';
+import {
+  AlertDialog,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+} from "@/components/ui/alert-dialog"
+import { Input } from '@/components/ui/input';
+import { useToast } from '@/hooks/use-toast';
 
 const getBadgeVariant = (status: string) => {
   switch (status) {
@@ -17,7 +29,50 @@ const getBadgeVariant = (status: string) => {
   }
 }
 
+const ADMIN_CODE = "GSI Madagascar";
+
 export default function ServicesPage() {
+  const [isAuthorized, setIsAuthorized] = useState(false);
+  const [code, setCode] = useState('');
+  const { toast } = useToast();
+
+  const handleCodeCheck = () => {
+    if (code === ADMIN_CODE) {
+      setIsAuthorized(true);
+      toast({ title: "Access Granted", description: "Welcome to the admin services." });
+    } else {
+      toast({ variant: "destructive", title: "Access Denied", description: "The code entered is incorrect." });
+    }
+  };
+
+  if (!isAuthorized) {
+    return (
+       <AlertDialog open={!isAuthorized}>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Admin Access Required</AlertDialogTitle>
+            <AlertDialogDescription>
+              Please enter the access code to manage administrative services.
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <div className="space-y-2">
+            <Label htmlFor="access-code">Access Code</Label>
+            <Input 
+                id="access-code"
+                type="password"
+                value={code}
+                onChange={(e) => setCode(e.target.value)}
+                placeholder="Enter admin code"
+            />
+          </div>
+          <AlertDialogFooter>
+             <Button type="submit" onClick={handleCodeCheck}>Submit</Button>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    )
+  }
+
   return (
     <Tabs defaultValue="new-request" className="w-full">
       <TabsList className="grid w-full grid-cols-2">
