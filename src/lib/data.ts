@@ -1,4 +1,4 @@
-import type { User, Course, Task, SubjectProgress, Alert, Subject, LibraryDoc, ServiceRequest, UpcomingActivity, PaymentHistory, CareerOpportunity, DevelopedSkill } from './types';
+import type { User, Course, Task, SubjectProgress, Alert, Subject, LibraryDoc, ServiceRequest, UpcomingActivity, PaymentHistory, CareerOpportunity, DevelopedSkill, Reminder, Attendance } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 import { FileWarning, Banknote, CalendarCheck, Award, Pencil } from 'lucide-react';
 
@@ -17,6 +17,13 @@ export const mockUser: User = {
   qrCodeUrl: qrCode,
   about: "I am interested in math and biology. I like to solve complex problems and participate in school Olympiads."
 };
+
+export const mockStudents: Omit<User, 'qrCodeUrl' | 'about'>[] = [
+  mockUser,
+  { id: '2', name: 'John Doe', studentId: 'GSI-01235', class: 'L3', filiere: 'Informatique', campus: 'GSI Analakely', email: 'john.doe@gsi.com', avatarUrl: 'https://i.pravatar.cc/150?u=john' },
+  { id: '3', name: 'Jane Smith', studentId: 'GSI-01236', class: 'L2', filiere: 'Gestion', campus: 'GSI Ankorondrano', email: 'jane.smith@gsi.com', avatarUrl: 'https://i.pravatar.cc/150?u=jane' },
+  { id: '4', name: 'Mike Johnson', studentId: 'GSI-01237', class: 'L1', filiere: 'Marketing', campus: 'GSI Analakely', email: 'mike.j@gsi.com', avatarUrl: 'https://i.pravatar.cc/150?u=mike' },
+];
 
 export const mockNextCourse = {
   name: 'Algorithmique & Structures de Données',
@@ -87,6 +94,12 @@ export const mockSubjectDetails: Subject = {
   ]
 };
 
+export const mockStudentAttendance: (Attendance & { studentId: string, studentName: string })[] = [
+    { id: 'satt1', studentId: 'GSI-01234', studentName: 'Kate Malone', date: '2024-07-15', status: 'Present' },
+    { id: 'satt2', studentId: 'GSI-01235', studentName: 'John Doe', date: '2024-07-15', status: 'Absent' },
+    { id: 'satt3', studentId: 'GSI-01236', studentName: 'Jane Smith', date: '2024-07-15', status: 'Present' },
+];
+
 export const mockLibraryDocs: LibraryDoc[] = [
     { id: 'lib1', title: 'Clean Code: A Handbook of Agile Software Craftsmanship', major: 'Informatique', semester: 'S1', subject: 'Algorithmique', type: 'Book', dateAdded: '2024-01-15' },
     { id: 'lib2', title: "Introduction to Algorithms, 3rd Edition", major: 'Informatique', semester: 'S1', subject: 'Algorithmique', type: 'Book', dateAdded: '2024-02-01' },
@@ -121,4 +134,9 @@ export const mockCareerOpportunities: CareerOpportunity[] = [
   { id: 'car1', title: 'Stage Développeur Full-Stack', company: 'Axian Group', type: 'Stage', url: '#' },
   { id: 'car2', title: 'Offre Développeur Java', company: 'BNI Madagascar', type: 'Offre', url: '#' },
   { id: 'car3', title: 'Stage Data Scientist', company: 'Orange', type: 'Stage', url: '#' },
+];
+
+export const mockReminders: Reminder[] = [
+  { id: 'rem1', title: 'Réviser le cours d\'Algorithmique', time: '18:30', active: true },
+  { id: 'rem2', title: 'Commencer le devoir de Marketing', time: '20:00', active: false },
 ];

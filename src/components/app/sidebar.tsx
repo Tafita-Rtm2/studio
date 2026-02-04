@@ -10,6 +10,7 @@ import {
   SidebarMenuItem,
   SidebarMenuButton,
   SidebarFooter,
+  useSidebar,
 } from '@/components/ui/sidebar';
 import { Button } from '@/components/ui/button';
 import {
@@ -21,6 +22,8 @@ import {
   LogOut,
   User as UserIcon,
   Sparkles,
+  ListTodo,
+  GraduationCap,
 } from 'lucide-react';
 import { Logo } from './logo';
 import { useAuth } from '@/context/auth-context';
@@ -29,15 +32,24 @@ const navItems = [
   { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/timetable', label: 'Timetable', icon: Calendar },
   { href: '/subjects', label: 'My Subjects', icon: Book },
+  { href: '/my-program', label: 'My Program', icon: ListTodo },
   { href: '/library', label: 'GSI Library', icon: Library },
   { href: '/services', label: 'Admin Services', icon: Briefcase },
   { href: '/career-insight', label: 'Career Insight', icon: Sparkles },
   { href: '/profile', label: 'Profile', icon: UserIcon },
+  { href: '/professor/dashboard', label: 'Professor Portal', icon: GraduationCap },
 ];
 
 export default function AppSidebar() {
   const pathname = usePathname();
   const { user, logout } = useAuth();
+  const { isMobile, setOpenMobile } = useSidebar();
+
+  const handleLinkClick = () => {
+    if (isMobile) {
+      setOpenMobile(false);
+    }
+  };
 
   if (!user) return null;
 
@@ -55,6 +67,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.href}>
               <Link href={item.href} legacyBehavior passHref>
                 <SidebarMenuButton
+                  onClick={handleLinkClick}
                   isActive={pathname.startsWith(item.href) && (item.href !== '/dashboard' || pathname === '/dashboard')}
                   tooltip={{ children: item.label }}
                 >

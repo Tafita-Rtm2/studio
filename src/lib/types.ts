@@ -132,3 +132,10 @@ export type UpcomingActivity = {
     description: string;
     icon: LucideIcon;
 };
+
+export type Reminder = {
+  id: string;
+  title: string;
+  time: string; // "HH:MM"
+  active: boolean;
+};

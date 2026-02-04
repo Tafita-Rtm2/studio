@@ -28,6 +28,10 @@ export default function AppHeader() {
     if (path.startsWith('/library')) return 'Bibliothèque GSI';
     if (path.startsWith('/services')) return 'Services administratifs';
     if (path.startsWith('/profile')) return 'Mon Profil';
+    if (path.startsWith('/career-insight')) return 'Career Insight';
+    if (path.startsWith('/my-program')) return 'Mon Programme';
+    if (path.startsWith('/professor')) return 'Portail Professeur';
+
     return 'GSI Insight';
   };
   

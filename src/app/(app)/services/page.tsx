@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { mockServiceRequests, mockPaymentHistory } from '@/lib/data';
+import { mockServiceRequests, mockPaymentHistory, mockStudents } from '@/lib/data';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -19,7 +19,8 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
-import { Download } from 'lucide-react';
+import { Download, Upload } from 'lucide-react';
+import { Avatar, AvatarImage, AvatarFallback } from '@/components/ui/avatar';
 
 const getBadgeVariant = (status: string) => {
   switch (status) {
@@ -76,10 +77,12 @@ export default function ServicesPage() {
 
   return (
     <Tabs defaultValue="new-request" className="w-full">
-      <TabsList className="grid w-full grid-cols-3">
+      <TabsList className="grid w-full grid-cols-5">
         <TabsTrigger value="new-request">Nouvelle Demande</TabsTrigger>
         <TabsTrigger value="my-requests">Mes Demandes</TabsTrigger>
         <TabsTrigger value="payments">Paiements</TabsTrigger>
+        <TabsTrigger value="student-management">Gestion des étudiants</TabsTrigger>
+        <TabsTrigger value="timetable-management">Gestion de l'emploi du temps</TabsTrigger>
       </TabsList>
       <TabsContent value="new-request">
         <Card>
@@ -175,6 +178,59 @@ export default function ServicesPage() {
                 ))}
               </TableBody>
             </Table>
+          </CardContent>
+        </Card>
+      </TabsContent>
+      <TabsContent value="student-management">
+        <Card>
+          <CardHeader>
+            <CardTitle>Liste des étudiants</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Étudiant</TableHead>
+                  <TableHead>ID</TableHead>
+                  <TableHead>Filière</TableHead>
+                  <TableHead>Niveau</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {mockStudents.map(student => (
+                  <TableRow key={student.id}>
+                    <TableCell className="font-medium">
+                      <div className="flex items-center gap-3">
+                        <Avatar className="h-8 w-8">
+                          <AvatarImage src={student.avatarUrl} alt={student.name} />
+                          <AvatarFallback>{student.name.charAt(0)}</AvatarFallback>
+                        </Avatar>
+                        {student.name}
+                      </div>
+                    </TableCell>
+                    <TableCell>{student.studentId}</TableCell>
+                    <TableCell>{student.filiere}</TableCell>
+                    <TableCell>{student.class}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </TabsContent>
+      <TabsContent value="timetable-management">
+        <Card>
+          <CardHeader>
+            <CardTitle>Gestion de l'emploi du temps</CardTitle>
+            <CardDescription>Uploadez le fichier de l'emploi du temps pour le publier à tous les étudiants.</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+             <Label htmlFor="timetable-file">Fichier de l'emploi du temps (JSON)</Label>
+            <Input id="timetable-file" type="file" />
+            <Button>
+                <Upload className="mr-2 h-4 w-4" />
+                Uploader et Publier
+            </Button>
           </CardContent>
         </Card>
       </TabsContent>
