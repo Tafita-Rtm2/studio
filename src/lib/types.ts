@@ -5,6 +5,7 @@ export type User = {
   name: string;
   studentId: string;
   class: string;
+  filiere: string;
   campus: string;
   email: string;
   avatarUrl: string;
@@ -99,6 +100,29 @@ export type ServiceRequest = {
     type: 'Attestation' | 'Relevé de notes' | 'Certificat de scolarité';
     date: string;
     status: 'En cours' | 'Validé' | 'Refusé';
+}
+
+export type PaymentHistory = {
+  id: string;
+  month: string;
+  amount: number;
+  status: 'Payé' | 'En retard';
+  date: string;
+  receiptUrl: string;
+};
+
+export type CareerOpportunity = {
+  id: string;
+  title: string;
+  company: string;
+  type: 'Stage' | 'Offre';
+  url: string;
+};
+
+export type DevelopedSkill = {
+  id:string;
+  name: string;
+  level: number; // as a percentage
 }
 
 export type UpcomingActivity = {

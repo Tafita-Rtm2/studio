@@ -4,7 +4,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Button } from '@/components/ui/button';
 import { Download, Star } from 'lucide-react';
-import { mockLibraryDocs } from '@/lib/data';
+import { mockLibraryDocs, mockSubjects } from '@/lib/data';
 
 export default function LibraryPage() {
   return (
@@ -32,6 +32,16 @@ export default function LibraryPage() {
             <SelectContent>
               <SelectItem value="s1">S1</SelectItem>
               <SelectItem value="s2">S2</SelectItem>
+            </SelectContent>
+          </Select>
+           <Select>
+            <SelectTrigger className="w-full md:w-[180px]">
+              <SelectValue placeholder="Matière" />
+            </SelectTrigger>
+            <SelectContent>
+              {mockSubjects.map(subject => (
+                <SelectItem key={subject.id} value={subject.name.toLowerCase().replace(/ /g, '-')}>{subject.name}</SelectItem>
+              ))}
             </SelectContent>
           </Select>
           <Button>Rechercher</Button>

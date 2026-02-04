@@ -1,4 +1,4 @@
-import type { User, Course, Task, SubjectProgress, Alert, Subject, LibraryDoc, ServiceRequest, UpcomingActivity } from './types';
+import type { User, Course, Task, SubjectProgress, Alert, Subject, LibraryDoc, ServiceRequest, UpcomingActivity, PaymentHistory, CareerOpportunity, DevelopedSkill } from './types';
 import { PlaceHolderImages } from './placeholder-images';
 import { FileWarning, Banknote, CalendarCheck, Award, Pencil } from 'lucide-react';
 
@@ -9,7 +9,8 @@ export const mockUser: User = {
   id: '1',
   name: 'Kate Malone',
   studentId: 'GSI-01234',
-  class: 'Class 9A',
+  class: 'L3',
+  filiere: 'Informatique',
   campus: 'GSI Analakely',
   email: 'kate.malone@gsi.com',
   avatarUrl: userAvatar,
@@ -99,7 +100,25 @@ export const mockServiceRequests: ServiceRequest[] = [
     { id: 'req3', type: 'Certificat de scolarité', date: '2024-05-10', status: 'Refusé' },
 ];
 
+export const mockPaymentHistory: PaymentHistory[] = [
+    { id: 'pay1', month: 'Juin 2024', amount: 500000, status: 'Payé', date: '2024-06-05', receiptUrl: '#' },
+    { id: 'pay2', month: 'Juillet 2024', amount: 500000, status: 'Payé', date: '2024-07-04', receiptUrl: '#' },
+    { id: 'pay3', month: 'Août 2024', amount: 500000, status: 'En retard', date: 'N/A', receiptUrl: '#' },
+];
+
 export const mockUpcomingActivities: UpcomingActivity[] = [
     { id: 'act1', title: 'Math Olympiad', date: 'May 30, 2025', description: 'Conducted for classes 8-9', icon: Award },
     { id: 'act2', title: 'Art Exhibition', date: 'Jun 20, 2025', description: 'Exhibition of creative works', icon: Pencil },
+];
+
+export const mockDevelopedSkills: DevelopedSkill[] = [
+  { id: 'skill1', name: 'Développement Web', level: 80 },
+  { id: 'skill2', name: 'Gestion de Projet Agile', level: 65 },
+  { id: 'skill3', name: 'Analyse de Données', level: 70 },
+];
+
+export const mockCareerOpportunities: CareerOpportunity[] = [
+  { id: 'car1', title: 'Stage Développeur Full-Stack', company: 'Axian Group', type: 'Stage', url: '#' },
+  { id: 'car2', title: 'Offre Développeur Java', company: 'BNI Madagascar', type: 'Offre', url: '#' },
+  { id: 'car3', title: 'Stage Data Scientist', company: 'Orange', type: 'Stage', url: '#' },
 ];

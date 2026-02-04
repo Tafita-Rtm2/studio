@@ -55,10 +55,13 @@ export default function LoginPage() {
               Login
             </Button>
           </form>
-          <div className="mt-4 text-center text-sm">
-            Don't have an account?{' '}
-            <Link href="/register" className="underline">
+          <div className="mt-4 text-center text-sm text-muted-foreground">
+            <Link href="/register" className="underline hover:text-primary">
               Sign up
+            </Link>
+            <span className="mx-2">|</span>
+            <Link href="#" className="underline hover:text-primary">
+              Forgot password?
             </Link>
           </div>
         </CardContent>

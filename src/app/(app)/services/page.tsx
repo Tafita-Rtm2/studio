@@ -8,7 +8,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { Badge } from '@/components/ui/badge';
-import { mockServiceRequests } from '@/lib/data';
+import { mockServiceRequests, mockPaymentHistory } from '@/lib/data';
 import {
   AlertDialog,
   AlertDialogContent,
@@ -19,6 +19,7 @@ import {
 } from "@/components/ui/alert-dialog"
 import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
+import { Download } from 'lucide-react';
 
 const getBadgeVariant = (status: string) => {
   switch (status) {
@@ -75,9 +76,10 @@ export default function ServicesPage() {
 
   return (
     <Tabs defaultValue="new-request" className="w-full">
-      <TabsList className="grid w-full grid-cols-2">
+      <TabsList className="grid w-full grid-cols-3">
         <TabsTrigger value="new-request">Nouvelle Demande</TabsTrigger>
         <TabsTrigger value="my-requests">Mes Demandes</TabsTrigger>
+        <TabsTrigger value="payments">Paiements</TabsTrigger>
       </TabsList>
       <TabsContent value="new-request">
         <Card>
@@ -128,6 +130,46 @@ export default function ServicesPage() {
                     <TableCell>{req.date}</TableCell>
                     <TableCell className="text-right">
                       <Badge variant={getBadgeVariant(req.status)}>{req.status}</Badge>
+                    </TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </CardContent>
+        </Card>
+      </TabsContent>
+       <TabsContent value="payments">
+        <Card>
+          <CardHeader>
+            <CardTitle>Historique des paiements</CardTitle>
+            <CardDescription>Consultez vos paiements de frais de scolarité et téléchargez les reçus.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Mois</TableHead>
+                  <TableHead>Montant (Ar)</TableHead>
+                  <TableHead>Date de paiement</TableHead>
+                  <TableHead>Statut</TableHead>
+                  <TableHead className="text-right">Reçu</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {mockPaymentHistory.map(p => (
+                  <TableRow key={p.id}>
+                    <TableCell className="font-medium">{p.month}</TableCell>
+                    <TableCell>{p.amount.toLocaleString()}</TableCell>
+                    <TableCell>{p.date}</TableCell>
+                    <TableCell>
+                      <Badge variant={p.status === 'Payé' ? 'secondary' : 'destructive'}>{p.status}</Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {p.status === 'Payé' && (
+                        <Button variant="ghost" size="icon" asChild>
+                          <a href={p.receiptUrl} download><Download className="h-4 w-4" /></a>
+                        </Button>
+                      )}
                     </TableCell>
                   </TableRow>
                 ))}

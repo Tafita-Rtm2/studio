@@ -20,6 +20,7 @@ import {
   Briefcase,
   LogOut,
   User as UserIcon,
+  Sparkles,
 } from 'lucide-react';
 import { Logo } from './logo';
 import { useAuth } from '@/context/auth-context';
@@ -30,6 +31,7 @@ const navItems = [
   { href: '/subjects', label: 'My Subjects', icon: Book },
   { href: '/library', label: 'GSI Library', icon: Library },
   { href: '/services', label: 'Admin Services', icon: Briefcase },
+  { href: '/career-insight', label: 'Career Insight', icon: Sparkles },
   { href: '/profile', label: 'Profile', icon: UserIcon },
 ];
 
