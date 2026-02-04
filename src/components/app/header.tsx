@@ -62,7 +62,7 @@ export default function AppHeader() {
             </Link>
             <DropdownMenuItem>Settings</DropdownMenuItem>
             <DropdownMenuSeparator />
-            <Link href="/login" passHref>
+            <Link href="/dashboard" passHref>
               <DropdownMenuItem>Logout</DropdownMenuItem>
             </Link>
           </DropdownMenuContent>

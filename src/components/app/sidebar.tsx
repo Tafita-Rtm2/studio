@@ -72,7 +72,7 @@ export default function AppSidebar() {
             <p className="truncate font-medium">{mockUser.name}</p>
             <p className="truncate text-xs text-muted-foreground">{mockUser.email}</p>
           </div>
-          <Link href="/login" className="ml-auto">
+          <Link href="/dashboard" className="ml-auto">
             <Button variant="ghost" size="icon" aria-label="Log out">
               <LogOut />
             </Button>
