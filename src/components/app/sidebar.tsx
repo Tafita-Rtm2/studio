@@ -26,7 +26,7 @@ import { Logo } from './logo';
 import { mockUser } from '@/lib/data';
 
 const navItems = [
-  { href: '/', label: 'Dashboard', icon: LayoutDashboard },
+  { href: '/dashboard', label: 'Dashboard', icon: LayoutDashboard },
   { href: '/timetable', label: 'Timetable', icon: Calendar },
   { href: '/subjects', label: 'My Subjects', icon: Book },
   { href: '/library', label: 'GSI Library', icon: Library },
@@ -51,7 +51,7 @@ export default function AppSidebar() {
             <SidebarMenuItem key={item.href}>
               <Link href={item.href} legacyBehavior passHref>
                 <SidebarMenuButton
-                  isActive={pathname === item.href}
+                  isActive={pathname.startsWith(item.href) && (item.href !== '/' || pathname === '/')}
                   tooltip={{ children: item.label }}
                 >
                   <item.icon />

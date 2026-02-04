@@ -15,7 +15,7 @@ export default function LoginPage() {
     e.preventDefault();
     // In a real app, you would handle authentication here.
     // On success, redirect to the dashboard.
-    router.push("/");
+    router.push("/dashboard");
   };
 
   return (

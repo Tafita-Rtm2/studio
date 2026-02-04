@@ -15,7 +15,7 @@ export default function RegisterPage() {
     e.preventDefault();
     // In a real app, you would handle registration here.
     // On success, redirect to the dashboard.
-    router.push("/");
+    router.push("/dashboard");
   };
 
   return (

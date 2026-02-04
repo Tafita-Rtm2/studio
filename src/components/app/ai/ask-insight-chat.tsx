@@ -1,7 +1,7 @@
 'use client';
 
-import { useState } from 'react';
-import { useActions, useUIState } from 'genkit/next/client';
+import { useState, useTransition } from 'react';
+import { useUIState } from '@genkit-ai/next/client';
 import type { AskInsightOutput } from '@/ai/flows/ask-insight-basic-questions';
 import { getInsight } from '@/app/actions';
 import { Input } from '@/components/ui/input';
@@ -13,22 +13,25 @@ import { User, Sparkles } from 'lucide-react';
 export function AskInsightChat() {
   const [question, setQuestion] = useState('');
   const [conversation, setConversation] = useUIState<typeof getInsight>();
-  const { do: getInsightAction, status } = useActions<typeof getInsight>();
+  const [isPending, startTransition] = useTransition();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!question.trim() || status === 'running') return;
+    if (!question.trim() || isPending) return;
 
-    setConversation(prev => [
-      ...prev,
-      { role: 'user', content: question },
-    ]);
-    
     const userQuestion = question;
     setQuestion('');
-    
-    getInsightAction(userQuestion);
+
+    startTransition(() => {
+      setConversation(currentConversation => [
+        ...currentConversation,
+        { role: 'user', content: userQuestion },
+      ]);
+      getInsight(userQuestion);
+    });
   };
+
+  const status = isPending ? 'running' : 'idle';
 
   return (
     <div className="flex flex-col h-full">
@@ -46,7 +49,9 @@ export function AskInsightChat() {
                   ? 'bg-primary text-primary-foreground'
                   : 'bg-muted'
               }`}>
-                {typeof entry.content === 'string' ? entry.content : entry.content.answer}
+                {typeof entry.content === 'string'
+                  ? entry.content
+                  : (entry.content as AskInsightOutput)?.answer}
               </div>
               {entry.role === 'user' && (
                  <Avatar className="w-8 h-8">

@@ -17,7 +17,7 @@ import { Search, Bell } from 'lucide-react';
 import { mockUser } from '@/lib/data';
 
 const getPageTitle = (path: string) => {
-  if (path === '/') return `Bonjour, ${mockUser.name.split(' ')[0]}!`;
+  if (path === '/dashboard' || path === '/') return `Bonjour, ${mockUser.name.split(' ')[0]}!`;
   if (path.startsWith('/timetable')) return 'Emploi du temps';
   if (path.startsWith('/subjects')) return 'Mes matières';
   if (path.startsWith('/library')) return 'Bibliothèque GSI';
