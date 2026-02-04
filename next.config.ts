@@ -2,9 +2,7 @@ import type {NextConfig} from 'next';
 
 const nextConfig: NextConfig = {
   /* config options here */
-  experimental: {
-    transpilePackages: ['@genkit-ai/next'],
-  },
+  transpilePackages: ['@genkit-ai/next'],
   typescript: {
     ignoreBuildErrors: true,
   },
